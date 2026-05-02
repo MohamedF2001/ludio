@@ -15,6 +15,7 @@ class BookEntity with _$BookEntity {
     required int downloadCount,
     required Map<String, String> formats,
     required String category,
+    @Default('Text') String mediaType,
   }) = _BookEntity;
 
   const BookEntity._();
@@ -62,6 +63,7 @@ class BookEntity with _$BookEntity {
     required int downloadCount,
     required Map<String, String> formats,
     required String category,
+    @Default('Text') String mediaType,
   }) = _BookEntity;
 
   const BookEntity._();
@@ -87,8 +89,16 @@ class BookEntity with _$BookEntity {
         formats['text/plain'];
   }
 
+  String? get audioUrl {
+    return formats['audio/mpeg'] ??
+        formats['audio/mp4'] ??
+        formats['audio/ogg'];
+  }
+
   bool get hasPdf => pdfUrl != null;
 
   bool get hasText => textUrl != null;
+
+  bool get isAudioBook => mediaType == 'Sound' || audioUrl != null;
 }
 

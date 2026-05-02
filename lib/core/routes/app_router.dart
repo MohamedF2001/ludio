@@ -6,6 +6,7 @@ import '../../features/books/domain/entities/book_entity.dart';
 import '../../features/books/presentation/screens/book_detail_screen.dart';
 import '../../features/books/presentation/screens/home_screen.dart';
 import '../../features/books/presentation/screens/pdf_reader_screen.dart';
+import '../../features/books/presentation/screens/text_reader_screen.dart';
 import '../../features/books/presentation/screens/search_screen.dart';
 import '../../features/books/presentation/screens/downloads_screen.dart';
 
@@ -16,6 +17,7 @@ class AppRoutes {
   static const String search = '/search';
   static const String bookDetail = '/book/:id';
   static const String pdfReader = '/reader/:id';
+  static const String textReader = '/text-reader/:id';
   static const String downloads = '/downloads';
 }
 
@@ -67,6 +69,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) {
           final book = state.extra as BookEntity;
           return _buildPage(state, PdfReaderScreen(book: book));
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.textReader,
+        name: 'text-reader',
+        pageBuilder: (context, state) {
+          final book = state.extra as BookEntity;
+          return _buildPage(state, TextReaderScreen(book: book));
         },
       ),
     ],

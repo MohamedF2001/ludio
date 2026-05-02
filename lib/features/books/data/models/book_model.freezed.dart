@@ -28,6 +28,8 @@ mixin _$BookModel {
   @JsonKey(name: 'download_count')
   int get downloadCount => throw _privateConstructorUsedError;
   Map<String, String> get formats => throw _privateConstructorUsedError;
+  @JsonKey(name: 'media_type')
+  String get mediaType => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -47,7 +49,8 @@ abstract class $BookModelCopyWith<$Res> {
       List<String> subjects,
       List<String> languages,
       @JsonKey(name: 'download_count') int downloadCount,
-      Map<String, String> formats});
+      Map<String, String> formats,
+      @JsonKey(name: 'media_type') String mediaType});
 }
 
 /// @nodoc
@@ -70,6 +73,7 @@ class _$BookModelCopyWithImpl<$Res, $Val extends BookModel>
     Object? languages = null,
     Object? downloadCount = null,
     Object? formats = null,
+    Object? mediaType = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -100,6 +104,10 @@ class _$BookModelCopyWithImpl<$Res, $Val extends BookModel>
           ? _value.formats
           : formats // ignore: cast_nullable_to_non_nullable
               as Map<String, String>,
+      mediaType: null == mediaType
+          ? _value.mediaType
+          : mediaType // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -119,7 +127,8 @@ abstract class _$$BookModelImplCopyWith<$Res>
       List<String> subjects,
       List<String> languages,
       @JsonKey(name: 'download_count') int downloadCount,
-      Map<String, String> formats});
+      Map<String, String> formats,
+      @JsonKey(name: 'media_type') String mediaType});
 }
 
 /// @nodoc
@@ -140,6 +149,7 @@ class __$$BookModelImplCopyWithImpl<$Res>
     Object? languages = null,
     Object? downloadCount = null,
     Object? formats = null,
+    Object? mediaType = null,
   }) {
     return _then(_$BookModelImpl(
       id: null == id
@@ -170,6 +180,10 @@ class __$$BookModelImplCopyWithImpl<$Res>
           ? _value._formats
           : formats // ignore: cast_nullable_to_non_nullable
               as Map<String, String>,
+      mediaType: null == mediaType
+          ? _value.mediaType
+          : mediaType // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -184,7 +198,8 @@ class _$BookModelImpl implements _BookModel {
       final List<String> subjects = const [],
       final List<String> languages = const [],
       @JsonKey(name: 'download_count') this.downloadCount = 0,
-      final Map<String, String> formats = const {}})
+      final Map<String, String> formats = const {},
+      @JsonKey(name: 'media_type') this.mediaType = 'Text'})
       : _authors = authors,
         _subjects = subjects,
         _languages = languages,
@@ -237,8 +252,12 @@ class _$BookModelImpl implements _BookModel {
   }
 
   @override
+  @JsonKey(name: 'media_type')
+  final String mediaType;
+
+  @override
   String toString() {
-    return 'BookModel(id: $id, title: $title, authors: $authors, subjects: $subjects, languages: $languages, downloadCount: $downloadCount, formats: $formats)';
+    return 'BookModel(id: $id, title: $title, authors: $authors, subjects: $subjects, languages: $languages, downloadCount: $downloadCount, formats: $formats, mediaType: $mediaType)';
   }
 
   @override
@@ -254,7 +273,9 @@ class _$BookModelImpl implements _BookModel {
                 .equals(other._languages, _languages) &&
             (identical(other.downloadCount, downloadCount) ||
                 other.downloadCount == downloadCount) &&
-            const DeepCollectionEquality().equals(other._formats, _formats));
+            const DeepCollectionEquality().equals(other._formats, _formats) &&
+            (identical(other.mediaType, mediaType) ||
+                other.mediaType == mediaType));
   }
 
   @JsonKey(ignore: true)
@@ -267,7 +288,8 @@ class _$BookModelImpl implements _BookModel {
       const DeepCollectionEquality().hash(_subjects),
       const DeepCollectionEquality().hash(_languages),
       downloadCount,
-      const DeepCollectionEquality().hash(_formats));
+      const DeepCollectionEquality().hash(_formats),
+      mediaType);
 
   @JsonKey(ignore: true)
   @override
@@ -291,7 +313,8 @@ abstract class _BookModel implements BookModel {
       final List<String> subjects,
       final List<String> languages,
       @JsonKey(name: 'download_count') final int downloadCount,
-      final Map<String, String> formats}) = _$BookModelImpl;
+      final Map<String, String> formats,
+      @JsonKey(name: 'media_type') final String mediaType}) = _$BookModelImpl;
 
   factory _BookModel.fromJson(Map<String, dynamic> json) =
       _$BookModelImpl.fromJson;
@@ -311,6 +334,9 @@ abstract class _BookModel implements BookModel {
   int get downloadCount;
   @override
   Map<String, String> get formats;
+  @override
+  @JsonKey(name: 'media_type')
+  String get mediaType;
   @override
   @JsonKey(ignore: true)
   _$$BookModelImplCopyWith<_$BookModelImpl> get copyWith =>

@@ -16,6 +16,7 @@ class BookModel with _$BookModel {
     @Default([]) List<String> languages,
     @JsonKey(name: 'download_count') @Default(0) int downloadCount,
     @Default({}) Map<String, String> formats,
+    @JsonKey(name: 'media_type') @Default('Text') String mediaType,
   }) = _BookModel;
 
   factory BookModel.fromJson(Map<String, dynamic> json) =>
@@ -57,6 +58,9 @@ extension BookModelMapper on BookModel {
         languages: languages,
         downloadCount: downloadCount,
         formats: formats,
-        category: CategoryMapper.mapSubjectsToCategory(subjects),
+        category: mediaType == 'Sound'
+            ? 'Audio'
+            : CategoryMapper.mapSubjectsToCategory(subjects),
+        mediaType: mediaType,
       );
 }

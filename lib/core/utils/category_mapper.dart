@@ -31,6 +31,7 @@ class CategoryMapper {
       'Éducation': '🎓',
       'Théâtre': '🎪',
       'Contes': '✨',
+      'Audio': '🎧',
       'Autres': '📄',
     };
     return map[category] ?? '📄';
