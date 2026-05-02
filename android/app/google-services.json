@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1068772290739",
+    "project_id": "ludio-1b63f",
+    "storage_bucket": "ludio-1b63f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1068772290739:android:b591adfc27daf387e380c6",
+        "android_client_info": {
+          "package_name": "com.example.ludio"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBI8LfpuzxZjnmtF4auX1LliHyLeawqnx0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
