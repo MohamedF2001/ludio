@@ -31,6 +31,7 @@ class AppConstants {
     'Éducation',
     'Théâtre',
     'Contes',
+    'Audio',
     'Autres',
   ];
 

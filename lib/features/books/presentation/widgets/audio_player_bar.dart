@@ -91,18 +91,29 @@ class AudioPlayerBar extends ConsumerWidget {
           const SizedBox(width: 8),
           // Pause / Play
           IconButton(
-            icon: Icon(
-              audio.isPlaying ? Icons.pause_circle : Icons.play_circle,
-              color: AppTheme.primary,
-              size: 36,
-            ),
-            onPressed: () {
-              if (audio.isPlaying) {
-                ref.read(audioProvider.notifier).pause();
-              } else if (audio.isPaused) {
-                ref.read(audioProvider.notifier).resume();
-              }
-            },
+            icon: audio.isLoading
+                ? const SizedBox(
+                    width: 24,
+                    height: 24,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: AppTheme.primary,
+                    ),
+                  )
+                : Icon(
+                    audio.isPlaying ? Icons.pause_circle : Icons.play_circle,
+                    color: AppTheme.primary,
+                    size: 36,
+                  ),
+            onPressed: audio.isLoading
+                ? null
+                : () {
+                    if (audio.isPlaying) {
+                      ref.read(audioProvider.notifier).pause();
+                    } else if (audio.isPaused) {
+                      ref.read(audioProvider.notifier).resume();
+                    }
+                  },
           ),
           // Stop
           IconButton(

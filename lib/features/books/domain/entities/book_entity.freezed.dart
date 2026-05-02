@@ -24,6 +24,7 @@ mixin _$BookEntity {
   int get downloadCount => throw _privateConstructorUsedError;
   Map<String, String> get formats => throw _privateConstructorUsedError;
   String get category => throw _privateConstructorUsedError;
+  String get mediaType => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
   $BookEntityCopyWith<BookEntity> get copyWith =>
@@ -44,7 +45,8 @@ abstract class $BookEntityCopyWith<$Res> {
       List<String> languages,
       int downloadCount,
       Map<String, String> formats,
-      String category});
+      String category,
+      String mediaType});
 }
 
 /// @nodoc
@@ -68,6 +70,7 @@ class _$BookEntityCopyWithImpl<$Res, $Val extends BookEntity>
     Object? downloadCount = null,
     Object? formats = null,
     Object? category = null,
+    Object? mediaType = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -102,6 +105,10 @@ class _$BookEntityCopyWithImpl<$Res, $Val extends BookEntity>
           ? _value.category
           : category // ignore: cast_nullable_to_non_nullable
               as String,
+      mediaType: null == mediaType
+          ? _value.mediaType
+          : mediaType // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -122,7 +129,8 @@ abstract class _$$BookEntityImplCopyWith<$Res>
       List<String> languages,
       int downloadCount,
       Map<String, String> formats,
-      String category});
+      String category,
+      String mediaType});
 }
 
 /// @nodoc
@@ -144,6 +152,7 @@ class __$$BookEntityImplCopyWithImpl<$Res>
     Object? downloadCount = null,
     Object? formats = null,
     Object? category = null,
+    Object? mediaType = null,
   }) {
     return _then(_$BookEntityImpl(
       id: null == id
@@ -178,6 +187,10 @@ class __$$BookEntityImplCopyWithImpl<$Res>
           ? _value.category
           : category // ignore: cast_nullable_to_non_nullable
               as String,
+      mediaType: null == mediaType
+          ? _value.mediaType
+          : mediaType // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -193,7 +206,8 @@ class _$BookEntityImpl extends _BookEntity {
       required final List<String> languages,
       required this.downloadCount,
       required final Map<String, String> formats,
-      required this.category})
+      required this.category,
+      this.mediaType = 'Text'})
       : _authors = authors,
         _subjects = subjects,
         _languages = languages,
@@ -240,10 +254,13 @@ class _$BookEntityImpl extends _BookEntity {
 
   @override
   final String category;
+  @override
+  @JsonKey()
+  final String mediaType;
 
   @override
   String toString() {
-    return 'BookEntity(id: $id, title: $title, authors: $authors, subjects: $subjects, languages: $languages, downloadCount: $downloadCount, formats: $formats, category: $category)';
+    return 'BookEntity(id: $id, title: $title, authors: $authors, subjects: $subjects, languages: $languages, downloadCount: $downloadCount, formats: $formats, category: $category, mediaType: $mediaType)';
   }
 
   @override
@@ -261,7 +278,9 @@ class _$BookEntityImpl extends _BookEntity {
                 other.downloadCount == downloadCount) &&
             const DeepCollectionEquality().equals(other._formats, _formats) &&
             (identical(other.category, category) ||
-                other.category == category));
+                other.category == category) &&
+            (identical(other.mediaType, mediaType) ||
+                other.mediaType == mediaType));
   }
 
   @override
@@ -274,7 +293,8 @@ class _$BookEntityImpl extends _BookEntity {
       const DeepCollectionEquality().hash(_languages),
       downloadCount,
       const DeepCollectionEquality().hash(_formats),
-      category);
+      category,
+      mediaType);
 
   @JsonKey(ignore: true)
   @override
@@ -292,7 +312,8 @@ abstract class _BookEntity extends BookEntity {
       required final List<String> languages,
       required final int downloadCount,
       required final Map<String, String> formats,
-      required final String category}) = _$BookEntityImpl;
+      required final String category,
+      final String mediaType}) = _$BookEntityImpl;
   const _BookEntity._() : super._();
 
   @override
@@ -311,6 +332,8 @@ abstract class _BookEntity extends BookEntity {
   Map<String, String> get formats;
   @override
   String get category;
+  @override
+  String get mediaType;
   @override
   @JsonKey(ignore: true)
   _$$BookEntityImplCopyWith<_$BookEntityImpl> get copyWith =>

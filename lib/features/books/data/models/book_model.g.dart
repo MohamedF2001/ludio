@@ -27,6 +27,7 @@ _$BookModelImpl _$$BookModelImplFromJson(Map<String, dynamic> json) =>
             (k, e) => MapEntry(k, e as String),
           ) ??
           const {},
+      mediaType: json['media_type'] as String? ?? 'Text',
     );
 
 Map<String, dynamic> _$$BookModelImplToJson(_$BookModelImpl instance) =>
@@ -38,6 +39,7 @@ Map<String, dynamic> _$$BookModelImplToJson(_$BookModelImpl instance) =>
       'languages': instance.languages,
       'download_count': instance.downloadCount,
       'formats': instance.formats,
+      'media_type': instance.mediaType,
     };
 
 _$PersonModelImpl _$$PersonModelImplFromJson(Map<String, dynamic> json) =>

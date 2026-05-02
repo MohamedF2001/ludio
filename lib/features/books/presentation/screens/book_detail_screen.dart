@@ -304,8 +304,14 @@ class _ActionButtons extends ConsumerWidget {
         SizedBox(
           width: double.infinity,
           child: ElevatedButton.icon(
-            onPressed: book.hasPdf || book.pdfUrl != null || download.isDownloaded
-                ? () => context.push('/reader/${book.id}', extra: book)
+            onPressed: (book.hasPdf || book.pdfUrl != null || download.isDownloaded || book.hasText)
+                ? () {
+                    if (book.hasText && !book.hasPdf && !download.isDownloaded) {
+                      context.push('/text-reader/${book.id}', extra: book);
+                    } else {
+                      context.push('/reader/${book.id}', extra: book);
+                    }
+                  }
                 : null,
             icon: const Icon(Icons.menu_book),
             label: const Text('Lire le livre'),
@@ -318,16 +324,25 @@ class _ActionButtons extends ConsumerWidget {
             // Bouton Audio
             Expanded(
               child: OutlinedButton.icon(
-                onPressed: book.hasText
+                onPressed: (book.isAudioBook || book.hasText)
                     ? () async {
-                        final textUrl = book.textUrl;
-                        if (textUrl != null) {
+                        if (audio.isPlaying && audio.currentBookTitle == book.title) {
+                          await widgetRef.read(audioProvider.notifier).pause();
+                        } else if (audio.isPaused && audio.currentBookTitle == book.title) {
+                          await widgetRef.read(audioProvider.notifier).resume();
+                        } else {
                           context.showSnackBar('Chargement audio…');
-                          // Le texte TTS sera lu depuis le viewer PDF
-                          await widgetRef.read(audioProvider.notifier).speak(
-                                book.title,
-                                bookTitle: book.title,
-                              );
+                          if (book.isAudioBook && book.audioUrl != null) {
+                            await widgetRef.read(audioProvider.notifier).playAudio(
+                                  book.audioUrl!,
+                                  bookTitle: book.title,
+                                );
+                          } else if (book.textUrl != null) {
+                            await widgetRef.read(audioProvider.notifier).playTtsFromUrl(
+                                  book.textUrl!,
+                                  bookTitle: book.title,
+                                );
+                          }
                         }
                       }
                     : null,
